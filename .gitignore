@@ -1,0 +1,14 @@
+# Dependencies & Build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets & Credentials (NEVER commit)
+.env
+.env.*
+server/.env
+server/secrets/
+server/data/
+*.db
+*.db-wal
+*.db-shm

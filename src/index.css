@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bm-border-header: 1px solid #E2E8F0;
+  --bm-border-button: 1px solid #CBD5E1;
+  --bm-border-hero-frame: 1px solid rgba(255, 255, 255, 0.2);
+  --bm-border-pill: 1px solid rgba(255, 255, 255, 0.3);
+  --bm-border-divider: 1px solid rgba(255, 255, 255, 0.2);
+  --bm-border-card: 1px solid #E2E8F0;
+  --bm-radius-control: 10px;
+  --bm-radius-hero: 24px;
+  --bm-radius-card: 16px;
+}
+
+.bm-card {
+  border: var(--bm-border-card);
+  border-radius: var(--bm-radius-card);
+  box-shadow: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.bm-card:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    caret-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+  }
+
+  a,
+  button,
+  [role='button'],
+  select,
+  input[type='range'],
+  input[type='checkbox'],
+  input[type='radio'] {
+    cursor: pointer;
+  }
+
+  input:not([type='range']):not([type='checkbox']):not([type='radio']),
+  textarea,
+  [contenteditable='true'] {
+    caret-color: auto;
+    user-select: text;
+    -webkit-user-select: text;
+    cursor: text;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Institutional Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Custom sleek range input for onboarding & portfolio sliders */
+input[type='range'].fintech-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type='range'].fintech-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #3B82F6;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.45);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type='range'].fintech-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.65);
+}
+
+input[type='range'].fintech-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #3B82F6;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.45);
+  cursor: pointer;
+}
+
+/* Subtle institutional grid background */
+.bg-institutional-grid {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
